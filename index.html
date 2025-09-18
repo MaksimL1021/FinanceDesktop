@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mani Control</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <h1 class="title">Mani Control</h1>
+            <p class="subtitle"></p>
+        </header>
+
+        <main class="main-content">
+            <div class="left-panel">
+                <div class="card add-expense-card">
+                    <h2>Добавить трату</h2>
+                    <form id="expense-form">
+                        <div class="form-group">
+                            <label>Сумма</label>
+                            <input type="number" id="amount" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Категория</label>
+                            <select id="category">
+                                <option value="">Без категории</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Описание</label>
+                            <input type="text" id="note" placeholder="Например: обед в кафе">
+                        </div>
+                        <div class="selected-date-info">
+                            <span>Выбранная дата: </span>
+                            <span id="selected-date">18 сентября 2025</span>
+                        </div>
+                        <button type="submit" class="btn-primary">Добавить трату</button>
+                    </form>
+                </div>
+
+                <div class="card stats-card">
+                    <h2>Статистика</h2>
+                    <div class="stats-item">
+                        <span>Сегодня:</span>
+                        <span id="today-amount" class="amount danger">0 ₽</span>
+                    </div>
+                    <div class="stats-item">
+                        <span>За неделю:</span>
+                        <span id="week-amount" class="amount warning">0 ₽</span>
+                    </div>
+                    <div class="stats-item">
+                        <span>За месяц:</span>
+                        <span id="month-amount" class="amount primary">0 ₽</span>
+                    </div>
+                    <div id="budget-info" class="budget-info" style="display: none;">
+                        <div class="progress-bar">
+                            <div id="budget-progress" class="progress-fill"></div>
+                        </div>
+                        <div id="budget-text"></div>
+                    </div>
+                    <button id="set-budget-btn" class="btn-secondary">Установить бюджет</button>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="card calendar-card">
+                    <div class="calendar-header">
+                        <button id="prev-month" class="nav-btn">←</button>
+                        <h2 id="current-month"></h2>
+                        <button id="next-month" class="nav-btn">→</button>
+                    </div>
+                    <div class="calendar-grid">
+                        <div class="calendar-days-header">
+                            <div class="day-header">Пн</div>
+                            <div class="day-header">Вт</div>
+                            <div class="day-header">Ср</div>
+                            <div class="day-header">Чт</div>
+                            <div class="day-header">Пт</div>
+                            <div class="day-header">Сб</div>
+                            <div class="day-header">Вс</div>
+                        </div>
+                        <div id="calendar-days" class="calendar-days"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="budget-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3>Установить месячный бюджет</h3>
+            <input type="number" id="budget-amount" placeholder="Сумма бюджета" step="0.01">
+            <div class="modal-actions">
+                <button id="cancel-budget" class="btn-secondary">Отмена</button>
+                <button id="save-budget" class="btn-primary">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+# Зависимости
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Сборки приложения
+dist/
+release/
+build/
+out/
+
+# Временные файлы Electron
+*.log
+
+# Файлы данных приложения
+data.json
+*.db
+*.sqlite
+*.sqlite3
+
+# Системные файлы
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE и редакторы
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Временные файлы
+*.tmp
+*.temp
+*.cache
+
+# Файлы сборки
+*.tgz
+*.tar.gz
+
+# Логи
+logs/
+*.log
+
+# Сертификаты и ключи
+*.pem
+*.key
+*.crt
+*.p12
+
+# Конфигурации разработки
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Кэш npm
+.npm
+
+# Кэш Electron
+.electron-gyp
+
+# Файлы покрытия тестов
+coverage/
+.nyc_output
+
+# Резервные копии
+*.backup
+*.bak
+
+# Файлы архивов (если создавались для отправки)
+*.zip
+*.rar
+*.7z
+
+# Дополнительные папки сборки
+win-unpacked/
+mac/
+linux-unpacked/
+
+# Отладочные файлы
+*.map
+
+# Установочные файлы (можно исключить если не нужны в репозитории)
+*.exe
+*.dmg
+*.AppImage
+*.deb
+*.rpm
+
+# Файлы конфигурации сборки (временные)
+builder-debug.yml
+builder-effective-config.yaml
+
+# Файлы блокировки версий (оставляем package-lock.json)
+yarn.lock
