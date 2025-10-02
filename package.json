@@ -11,7 +11,8 @@
     "dist": "electron-builder",
     "dist:win": "electron-builder --win",
     "dist:mac": "electron-builder --mac",
-    "dist:linux": "electron-builder --linux"
+    "dist:linux": "electron-builder --linux",
+    "dist:portable": "electron-builder --win --x64 --config.win.target=portable"
   },
   "build": {
     "appId": "com.manicontrol.app",
@@ -24,7 +25,10 @@
       "index.html",
       "styles.css",
       "renderer.js",
-      "node_modules/**/*"
+      "node_modules/**/*",
+      "!node_modules/**/test/**",
+      "!node_modules/**/*.md",
+      "!node_modules/**/*.map"
     ],
     "mac": {
       "category": "public.app-category.finance"
@@ -48,7 +52,8 @@
       ],
       "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
       "requestedExecutionLevel": "asInvoker",
-      "verifyUpdateCodeSignature": false
+      "verifyUpdateCodeSignature": false,
+      "compression": "maximum"
     },
     "nsis": {
       "oneClick": false,
@@ -90,6 +95,7 @@
     "react": "^18.2.0",
     "react-calendar": "^6.0.0",
     "react-datepicker": "^8.7.0",
-    "react-dom": "^18.2.0"
+    "react-dom": "^18.2.0",
+    "xlsx": "^0.18.5"
   }
 }
