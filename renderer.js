@@ -4,25 +4,27 @@ class FinanceApp {
     constructor() {
         this.data = null;
         this.currentDate = this.getMoscowDate();
-        this.selectedDate = this.getMoscowDate(); 
+        this.selectedDate = this.getMoscowDate();
         this.init();
     }
 
     getMoscowDate() {
-        
-        const now = new Date();
-        const moscowOffset = 3 * 60; 
-        const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
-        const moscowTime = new Date(utc + (moscowOffset * 60000));
-        return new Date(2025, 8, 18); 
+        return new Date();
     }
 
     getTodayString() {
-        return this.currentDate.toISOString().split('T')[0];
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, '0');
+        const day = String(today.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
     }
 
     getSelectedDateString() {
-        return this.selectedDate.toISOString().split('T')[0];
+        const year = this.selectedDate.getFullYear();
+        const month = String(this.selectedDate.getMonth() + 1).padStart(2, '0');
+        const day = String(this.selectedDate.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
     }
 
     formatDateForDisplay(date) {
@@ -87,14 +89,12 @@ class FinanceApp {
             this.saveBudget();
         });
 
-        // Закрытие модального окна по клику вне его
         document.getElementById('budget-modal').addEventListener('click', (e) => {
             if (e.target.id === 'budget-modal') {
                 this.hideBudgetModal();
             }
         });
 
-        // Закрытие модального окна по Escape
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && document.getElementById('budget-modal').style.display === 'flex') {
                 this.hideBudgetModal();
@@ -127,7 +127,6 @@ class FinanceApp {
     async addExpense() {
         const amount = parseFloat(document.getElementById('amount').value);
         const category = document.getElementById('category').value || 'Без категории';
-        const note = document.getElementById('note').value || '';
         const date = this.getSelectedDateString();
 
         if (!amount || amount <= 0) {
@@ -139,7 +138,6 @@ class FinanceApp {
             id: Date.now(),
             amount,
             category,
-            note,
             date,
             timestamp: new Date().toISOString()
         };
@@ -160,12 +158,17 @@ class FinanceApp {
     }
 
     updateStats() {
-        const todayStr = this.getTodayString();
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, '0');
+        const day = String(today.getDate()).padStart(2, '0');
+        const todayStr = `${year}-${month}-${day}`;
         
-        const weekStart = new Date(this.currentDate);
-        weekStart.setDate(this.currentDate.getDate() - this.currentDate.getDay() + 1);
+        const weekStart = new Date(today);
+        weekStart.setDate(today.getDate() - today.getDay() + 1);
         
-        const monthStart = new Date(this.currentDate.getFullYear(), this.currentDate.getMonth(), 1);
+        const monthStart = new Date(today.getFullYear(), today.getMonth(), 1);
+        const monthEnd = new Date(today.getFullYear(), today.getMonth() + 1, 0);
 
         const todayExpenses = this.data.expenses
             .filter(expense => expense.date === todayStr)
@@ -174,15 +177,13 @@ class FinanceApp {
         const weekExpenses = this.data.expenses
             .filter(expense => {
                 const expenseDate = new Date(expense.date);
-                return expenseDate >= weekStart && expenseDate <= this.currentDate;
+                return expenseDate >= weekStart && expenseDate <= today;
             })
             .reduce((sum, expense) => sum + expense.amount, 0);
 
+        const currentYearMonth = `${year}-${month}`;
         const monthExpenses = this.data.expenses
-            .filter(expense => {
-                const expenseDate = new Date(expense.date);
-                return expenseDate >= monthStart && expenseDate <= this.currentDate;
-            })
+            .filter(expense => expense.date && expense.date.startsWith(currentYearMonth))
             .reduce((sum, expense) => sum + expense.amount, 0);
 
         document.getElementById('today-amount').textContent = `${todayExpenses.toFixed(2)} ₽`;
@@ -202,31 +203,33 @@ class FinanceApp {
         document.getElementById('current-month').textContent = `${monthNames[month]} ${year}`;
 
         const firstDay = new Date(year, month, 1);
-        const lastDay = new Date(year, month + 1, 0);
-        const startDate = new Date(firstDay);
-        const dayOfWeek = firstDay.getDay();
-        const adjustedDayOfWeek = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
-        startDate.setDate(firstDay.getDate() - adjustedDayOfWeek);
+        const firstDayOfWeek = firstDay.getDay();
+        const adjustedFirstDay = firstDayOfWeek === 0 ? 6 : firstDayOfWeek - 1;
+        const startDate = new Date(year, month, 1 - adjustedFirstDay);
 
-        const calendarDays = document.getElementById('calendar-days');
-        calendarDays.innerHTML = '';
+        const calendarGrid = document.getElementById('calendar-grid');
+        const dateCells = calendarGrid.querySelectorAll('.date-cell');
+        dateCells.forEach(cell => cell.remove());
 
-        const todayStr = this.getTodayString();
+        const realToday = new Date();
+        const realTodayStr = `${realToday.getFullYear()}-${String(realToday.getMonth() + 1).padStart(2, '0')}-${String(realToday.getDate()).padStart(2, '0')}`;
         const selectedStr = this.getSelectedDateString();
 
         for (let i = 0; i < 42; i++) {
             const currentDay = new Date(startDate);
             currentDay.setDate(startDate.getDate() + i);
             
-            const dayStr = currentDay.toISOString().split('T')[0];
+            const dayStr = `${currentDay.getFullYear()}-${String(currentDay.getMonth() + 1).padStart(2, '0')}-${String(currentDay.getDate()).padStart(2, '0')}`;
             const dayElement = document.createElement('div');
-            dayElement.className = 'calendar-day';
+            dayElement.className = 'date-cell';
             
             if (currentDay.getMonth() !== month) {
                 dayElement.classList.add('other-month');
+            } else {
+                dayElement.classList.add('current-month');
             }
             
-            if (dayStr === todayStr) {
+            if (dayStr === realTodayStr && currentDay.getMonth() === month) {
                 dayElement.classList.add('today');
             }
 
@@ -247,14 +250,15 @@ class FinanceApp {
                 ${dayExpenses > 0 ? `<div class="expense-amount">${dayExpenses.toFixed(0)} ₽</div>` : ''}
             `;
 
-            
-            dayElement.addEventListener('click', () => {
-                this.selectedDate = new Date(currentDay);
-                this.updateSelectedDateDisplay();
-                this.renderCalendar();
-            });
+            if (currentDay.getMonth() === month) {
+                dayElement.addEventListener('click', () => {
+                    this.selectedDate = new Date(currentDay);
+                    this.updateSelectedDateDisplay();
+                    this.renderCalendar();
+                });
+            }
 
-            calendarDays.appendChild(dayElement);
+            calendarGrid.appendChild(dayElement);
         }
     }
 
@@ -301,13 +305,8 @@ class FinanceApp {
             return;
         }
 
-        const monthStart = new Date(this.currentDate.getFullYear(), this.currentDate.getMonth(), 1);
-        
         const monthExpenses = this.data.expenses
-            .filter(expense => {
-                const expenseDate = new Date(expense.date);
-                return expenseDate >= monthStart && expenseDate <= this.currentDate;
-            })
+            .filter(expense => expense.date && expense.date.startsWith(currentMonth))
             .reduce((sum, expense) => sum + expense.amount, 0);
 
         const percentage = (monthExpenses / budget) * 100;

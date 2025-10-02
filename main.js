@@ -15,7 +15,10 @@ function createWindow() {
     },
     titleBarStyle: 'hiddenInset',
     backgroundColor: '#1e1e1e',
-    show: false
+    show: false,
+    fullscreen: true,
+    maximizable: true,
+    resizable: true
   });
 
   mainWindow.loadFile('index.html');

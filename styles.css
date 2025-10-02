@@ -50,6 +50,11 @@ body {
     display: flex;
     flex-direction: column;
     gap: 20px;
+    min-width: 0;
+}
+
+.stats-card {
+    flex-shrink: 0;
 }
 
 .card {
@@ -88,7 +93,17 @@ body {
     border-radius: 8px;
     color: #ffffff;
     font-size: 0.9rem;
-    transition: all 0.3s ease;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
 }
 
 .form-group input:focus,
@@ -133,7 +148,6 @@ body {
     border-radius: 8px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s ease;
     font-size: 0.9rem;
 }
 
@@ -143,22 +157,11 @@ body {
     width: 100%;
 }
 
-.btn-primary:hover {
-    background: linear-gradient(135deg, #42a5f5 0%, #2196f3 100%);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(100, 181, 246, 0.3);
-}
-
 .btn-secondary {
     background: rgba(100, 181, 246, 0.1);
     color: #64b5f6;
     border: 1px solid rgba(100, 181, 246, 0.3);
     width: 100%;
-}
-
-.btn-secondary:hover {
-    background: rgba(100, 181, 246, 0.2);
-    border-color: #64b5f6;
 }
 
 .stats-item {
@@ -228,8 +231,18 @@ body {
     text-align: center;
 }
 
-.calendar-card {
+.calendar-widget {
     flex: 1;
+    background: rgba(26, 35, 50, 0.8);
+    border-radius: 12px;
+    padding: 24px;
+    border: 1px solid rgba(100, 181, 246, 0.2);
+    backdrop-filter: blur(10px);
+    max-width: 500px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .calendar-header {
@@ -237,6 +250,79 @@ body {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 20px;
+    width: 100%;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    width: 100%;
+    max-width: 420px;
+}
+
+.day-header {
+    text-align: center;
+    color: #90a4ae;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 8px 4px;
+    margin-bottom: 8px;
+}
+
+.date-cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: rgba(45, 45, 48, 0.9);
+    border-radius: 8px;
+    aspect-ratio: 1 / 1;
+    cursor: pointer;
+    border: 2px solid transparent;
+    padding: 4px;
+    box-sizing: border-box;
+}
+
+.date-cell.selected {
+    border-color: #64b5f6;
+    background: linear-gradient(135deg, rgba(100, 181, 246, 0.4), rgba(100, 181, 246, 0.2));
+    box-shadow: 0 0 15px rgba(100, 181, 246, 0.3);
+}
+
+.date-cell.today {
+    border-color: #64b5f6;
+    background: linear-gradient(135deg, rgba(100, 181, 246, 0.3), rgba(100, 181, 246, 0.1));
+    box-shadow: 0 0 10px rgba(100, 181, 246, 0.2);
+}
+
+.date-cell.has-expenses {
+    border-color: rgba(244, 67, 54, 0.6);
+    background: linear-gradient(135deg, rgba(244, 67, 54, 0.3), rgba(244, 67, 54, 0.1));
+}
+
+.date-cell.other-month {
+    opacity: 0.3;
+    pointer-events: none;
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.date-cell .day-number {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #e0e0e0;
+    line-height: 1;
+    margin-bottom: 2px;
+}
+
+.date-cell .expense-amount {
+    font-size: 0.65rem;
+    color: #f44336;
+    font-weight: 600;
+    background: rgba(244, 67, 54, 0.15);
+    padding: 1px 3px;
+    border-radius: 2px;
+    text-align: center;
 }
 
 .nav-btn {
@@ -249,12 +335,6 @@ body {
     cursor: pointer;
     font-size: 1.2rem;
     font-weight: bold;
-    transition: all 0.3s ease;
-}
-
-.nav-btn:hover {
-    background: rgba(100, 181, 246, 0.3);
-    border-color: #64b5f6;
 }
 
 #current-month {
@@ -270,74 +350,88 @@ body {
     margin-bottom: 10px;
 }
 
-.day-header {
-    text-align: center;
-    font-weight: 600;
-    color: #90a4ae;
-    padding: 10px 5px;
-    font-size: 0.8rem;
-}
-
-.calendar-days {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 1px;
-    height: 300px;
-}
-
 .calendar-day {
-    background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 6px;
-    padding: 8px 4px;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    position: relative;
-    min-height: 40px;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
+    justify-content: center;
     align-items: center;
-}
-
-.calendar-day:hover {
-    background: rgba(100, 181, 246, 0.1);
-    border-color: rgba(100, 181, 246, 0.3);
+    background: rgba(45, 45, 48, 0.9);
+    border: 2px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 6px;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
 }
 
 .calendar-day.today {
-    background: rgba(100, 181, 246, 0.2);
+    background: linear-gradient(135deg, rgba(100, 181, 246, 0.3), rgba(100, 181, 246, 0.1));
     border-color: #64b5f6;
-    color: #64b5f6;
-    font-weight: bold;
+    box-shadow: 0 0 15px rgba(100, 181, 246, 0.3);
 }
 
 .calendar-day.other-month {
     color: #555;
     background: rgba(0, 0, 0, 0.1);
+    opacity: 0.3;
+    border-color: transparent;
+    pointer-events: none;
+}
+
+.calendar-day.empty-day {
+    background: transparent;
+    border: none;
+    cursor: default;
 }
 
 .calendar-day.has-expenses {
-    background: rgba(244, 67, 54, 0.2);
-    border-color: rgba(244, 67, 54, 0.5);
+    background: linear-gradient(135deg, rgba(244, 67, 54, 0.3), rgba(244, 67, 54, 0.1));
+    border-color: rgba(244, 67, 54, 0.6);
 }
 
 .calendar-day.selected {
-    background: rgba(100, 181, 246, 0.3);
+    background: linear-gradient(135deg, rgba(100, 181, 246, 0.4), rgba(100, 181, 246, 0.2));
     border-color: #64b5f6;
-    box-shadow: 0 0 0 2px rgba(100, 181, 246, 0.5);
+    box-shadow: 0 0 20px rgba(100, 181, 246, 0.4);
 }
 
 .calendar-day .day-number {
-    font-size: 0.9rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #e0e0e0;
+    line-height: 1;
     margin-bottom: 2px;
 }
 
+.calendar-day .day-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    width: 100%;
+}
+
 .calendar-day .expense-amount {
-    font-size: 0.7rem;
+    font-size: 0.65rem;
     color: #f44336;
     font-weight: 600;
+    background: rgba(244, 67, 54, 0.15);
+    padding: 1px 3px;
+    border-radius: 2px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+.calendar-day .day-label {
+    font-size: 0.6rem;
+    color: #888;
+    text-transform: capitalize;
+    text-align: center;
 }
 
 .modal {
@@ -416,6 +510,91 @@ body {
     border-radius: 4px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-    background: rgba(100, 181, 246, 0.5);
+
+@media (min-width: 1200px) {
+    .main-content {
+        max-width: 1800px;
+        margin: 0 auto;
+    }
+    
+    .card {
+        padding: 30px;
+    }
+    
+    .calendar-widget {
+        padding: 30px;
+        max-width: 600px;
+    }
+    
+    .calendar-grid {
+        max-width: 500px;
+        gap: 10px;
+    }
+    
+    .date-cell .day-number {
+        font-size: 1.1rem;
+    }
+    
+    .date-cell .expense-amount {
+        font-size: 0.7rem;
+    }
+    
+    .form-group input,
+    .form-group select {
+        padding: 16px 20px;
+        font-size: 1rem;
+    }
+    
+    .btn-primary {
+        padding: 16px 32px;
+        font-size: 1rem;
+    }
+}
+
+@media (min-width: 1600px) {
+    .main-content {
+        padding: 40px;
+        gap: 50px; 
+        max-width: 2000px; 
+    }
+    
+    .stats-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 400px;
+    }
+    
+    #set-budget-btn {
+        margin-top: auto; 
+    }
+    
+    .calendar-widget {
+        padding: 40px;
+        max-width: 700px;
+    }
+    
+    .calendar-grid {
+        max-width: 600px;
+        gap: 12px;
+    }
+    
+    .date-cell .day-number {
+        font-size: 1.2rem;
+    }
+    
+    .date-cell .expense-amount {
+        font-size: 0.8rem;
+    }
+    
+    .form-group input,
+    .form-group select {
+        padding: 20px 24px; 
+        font-size: 1.1rem;
+    }
+    
+    .btn-primary {
+        padding: 20px 40px; 
+        font-size: 1.1rem;
+    }
 }
