@@ -24,9 +24,12 @@
                         </div>
                         <div class="form-group">
                             <label>Категория</label>
-                            <select id="category">
-                                <option value="">Без категории</option>
-                            </select>
+                            <div class="category-selector">
+                                <select id="category">
+                                    <option value="">Без категории</option>
+                                </select>
+                                <button type="button" id="manage-categories-btn" class="btn-icon" title="Управление категориями">⚙️</button>
+                            </div>
                         </div>
                         <div class="selected-date-info">
                             <span>Выбранная дата: </span>
@@ -57,6 +60,7 @@
                         <div id="budget-text"></div>
                     </div>
                     <button id="set-budget-btn" class="btn-secondary">Установить бюджет</button>
+                    <button id="export-data-btn" class="btn-secondary">Экспорт данных</button>
                 </div>
             </div>
 
@@ -88,6 +92,108 @@
             <div class="modal-actions">
                 <button id="cancel-budget" class="btn-secondary">Отмена</button>
                 <button id="save-budget" class="btn-primary">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="export-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3>Экспорт данных</h3>
+            <div class="form-group">
+                <label>Период экспорта:</label>
+                <select id="export-period">
+                    <option value="all">Все данные</option>
+                    <option value="current-month">Текущий месяц</option>
+                    <option value="last-month">Прошлый месяц</option>
+                    <option value="current-year">Текущий год</option>
+                    <option value="custom">Выбрать период</option>
+                </select>
+            </div>
+            <div id="custom-period" class="form-group" style="display: none;">
+                <label>С:</label>
+                <input type="date" id="export-date-from">
+                <label>По:</label>
+                <input type="date" id="export-date-to">
+            </div>
+            <div class="form-group">
+                <label>Формат файла:</label>
+                <select id="export-format">
+                    <option value="xlsx">Excel (.xlsx)</option>
+                    <option value="csv">CSV (.csv)</option>
+                </select>
+            </div>
+            <div class="modal-actions">
+                <button id="preview-export" class="btn-primary">Предварительный просмотр</button>
+                <button id="cancel-export" class="btn-secondary">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="export-preview-modal" class="modal" style="display: none;">
+        <div class="modal-content export-preview-content">
+            <h3>Предварительный просмотр экспорта</h3>
+            <div class="export-summary">
+                <div class="summary-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Всего записей:</span>
+                        <span id="preview-total-records" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Общая сумма:</span>
+                        <span id="preview-total-amount" class="stat-value">0 ₽</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Период:</span>
+                        <span id="preview-period" class="stat-value">-</span>
+                    </div>
+                </div>
+                <div class="category-breakdown">
+                    <h4>По категориям:</h4>
+                    <div id="preview-categories" class="categories-list"></div>
+                </div>
+            </div>
+            <div class="export-table-container">
+                <table id="preview-table" class="export-preview-table">
+                    <thead>
+                        <tr>
+                            <th>Дата</th>
+                            <th>Сумма</th>
+                            <th>Категория</th>
+                            <th>Действие</th>
+                        </tr>
+                    </thead>
+                    <tbody id="preview-table-body">
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-actions">
+                <button id="export-download" class="btn-primary">Скачать файл</button>
+                <button id="back-to-export" class="btn-secondary">Назад</button>
+                <button id="cancel-preview" class="btn-secondary">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="categories-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3>Управление категориями</h3>
+            <div class="add-category-section">
+                <div class="form-group">
+                    <label>Новая категория:</label>
+                    <div class="input-with-button">
+                        <input type="text" id="new-category-input" placeholder="Введите название категории" maxlength="50">
+                        <button id="add-category-btn" class="btn-add-icon" title="Добавить категорию">✓</button>
+                    </div>
+                </div>
+            </div>
+            <div class="categories-list-section">
+                <h4>Существующие категории:</h4>
+                <div id="categories-list" class="categories-management-list">
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button id="save-categories" class="btn-primary">Готово</button>
+                <button id="cancel-categories" class="btn-secondary">Отмена</button>
             </div>
         </div>
     </div>

@@ -101,3 +101,5 @@ builder-effective-config.yaml
 
 # Файлы блокировки версий (оставляем package-lock.json)
 yarn.lock
+
+for send/
